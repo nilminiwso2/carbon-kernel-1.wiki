@@ -19,11 +19,11 @@ You can follow the steps given below to get the relevant logging API supported f
 1. The following is the maven dependency from pax-logging-api, which provides support for all the logging APIs mentioned
 above. This dependency packs all the logging APIs mentioned above within itself and exports those packages in an OSGi environment.
 
-<dependency>
-    <groupId>org.ops4j.pax.logging</groupId>
-    <artifactId>pax-logging-api</artifactId>
-    <version>1.8.4</version>
-</dependency>
+    <dependency>
+        <groupId>org.ops4j.pax.logging</groupId>
+        <artifactId>pax-logging-api</artifactId>
+        <version>1.8.4</version>
+    </dependency>
 
 2. After using the above dependency, you can add the relevant import statement to the bundle plugin section under <Import-Package> as shown below. This example imports the slf4j logging API package, with a specific version range. Likewise, you can import packages for the other logging APIs mentioned above.
 
