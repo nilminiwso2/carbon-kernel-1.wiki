@@ -54,6 +54,8 @@ Given below is the basic log4j-based logging configuration used in kernel. This 
     </Loggers>
 </Configuration>
 For example, to enable debug logs on the org.wso2.carbon.kernel.runtime package, you can add the following entry to the log4j2.xml file.
+
     <Logger name="org.wso2.carbon.kernel.runtime" level="debug"/>
+
 The logs are published to both the console and the carbon.log file (located in the <CARBON_HOME>/logs directory). The RollingFile appender is used as the file logger, which is configured to use the default TimeBasedTriggeringPolicy policy as the rolling policy. This will rollout the carbon.log file at the start of each day with the file pattern : carbon-%d{MM-dd-yyyy}.log
 Most of the configuration related log4j2 are available at the official documentation: https://logging.apache.org/log4j/2.x/manual/configuration.html
