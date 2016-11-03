@@ -4,9 +4,9 @@ The CarbonContext API is used for the purpose of storing and retrieving data tha
 This is the ReadOnly API, which is basically the user-level API. Shown below is a sample use case of the CarbonContext API.
 
     CarbonContext carbonContext = CarbonContext.getCurrentContext();
-String tenant = carbonContext.getTenant();
-Principal principal = carbonContext.getUserPrincipal();
-Object propertyValue = carbonContext.getProperty("PROPERTY_KEY");
+    String tenant = carbonContext.getTenant();
+    Principal principal = carbonContext.getUserPrincipal();
+    Object propertyValue = carbonContext.getProperty("PROPERTY_KEY");
 
 As shown above, the CarbonContext class is used to get the following information:
 The name of the tenant dedicated for the server.
@@ -18,9 +18,11 @@ The properties that help you set values that can be used later in the thread flo
 
 ## PrivilegedCarbonContext
 This is the ReadWrite API, which is secured using java security permission. This is the final class extending from the CarbonContext API. Shown below is a sample use case of the PrivilegedCarbonContext API.
-PrivilegedCarbonContext privilegedCarbonContext = PrivilegedCarbonContext.getCurrentContext();
-privilegedCarbonContext.setUserPrincipal(userPrincipal);
-privilegedCarbonContext.setProperty("PROPERTY_KEY", propertyValue);
- As shown above, the PrivilegedCarbonContext class is used to set the following information:
+
+    PrivilegedCarbonContext privilegedCarbonContext = PrivilegedCarbonContext.getCurrentContext();
+    privilegedCarbonContext.setUserPrincipal(userPrincipal);
+    privilegedCarbonContext.setProperty("PROPERTY_KEY", propertyValue);
+
+As shown above, the PrivilegedCarbonContext class is used to set the following information:
 The User Principal value.
 Property values.
