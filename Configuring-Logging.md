@@ -19,21 +19,22 @@ You can follow the steps given below to get the relevant logging API supported f
 1. The following is the maven dependency from pax-logging-api, which provides support for all the logging APIs mentioned
 above. This dependency packs all the logging APIs mentioned above within itself and exports those packages in an OSGi environment.
 
-<dependency>
+    <dependency>
         <groupId>org.ops4j.pax.logging</groupId>
         <artifactId>pax-logging-api</artifactId>
         <version>1.8.4</version>
-</dependency>
+    </dependency>
 
 2. After using the above dependency, you can add the relevant import statement to the bundle plugin section under <Import-Package> as shown below. This example imports the slf4j logging API package, with a specific version range. Likewise, you can import packages for the other logging APIs mentioned above.
 
-<Import-Package>
+    <Import-Package>
     org.slf4j.*;version="[1.7.1, 2.0.0)"
-</Import-Package> 
+    </Import-Package> 
 
 ### Configuring the Carbon logging level
 Given below is the basic log4j-based logging configuration used in kernel. This configuration file (log4j2.xml) is located in the <CARBON_HOME>/conf directory. 
-<Configuration>
+
+    <Configuration>
     <Appenders>
         <Console name="CARBON_CONSOLE" target="SYSTEM_OUT">
             <PatternLayout pattern="[%d] %5p {%c} - %m%ex%n"/>
@@ -52,7 +53,8 @@ Given below is the basic log4j-based logging configuration used in kernel. This 
             <AppenderRef ref="CARBON_LOGFILE"/>
         </Root>
     </Loggers>
-</Configuration>
+    </Configuration>
+
 For example, to enable debug logs on the org.wso2.carbon.kernel.runtime package, you can add the following entry to the log4j2.xml file.
 
     <Logger name="org.wso2.carbon.kernel.runtime" level="debug"/>
