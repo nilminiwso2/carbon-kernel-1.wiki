@@ -13,15 +13,18 @@ JDK Logging API
 Avalon Logger API
 SLF4J API support
 Tomcat Juli API
+
 You can follow the steps given below to get the relevant logging API supported for your bundle or project. 
-The following is the maven dependency from pax-logging-api, which provides support for all the logging APIs mentioned above. This dependency packs all the logging APIs mentioned above within itself and exports those packages in an OSGi environment.
+
+1. The following is the maven dependency from pax-logging-api, which provides support for all the logging APIs mentioned
+above. This dependency packs all the logging APIs mentioned above within itself and exports those packages in an OSGi environment.
 <dependency>
     <groupId>org.ops4j.pax.logging</groupId>
     <artifactId>pax-logging-api</artifactId>
     <version>1.8.4</version>
 </dependency>
 
-After using the above dependency, you can add the relevant import statement to the bundle plugin section under <Import-Package> as shown below. This example imports the slf4j logging API package, with a specific version range. Likewise, you can import packages for the other logging APIs mentioned above.
+2. After using the above dependency, you can add the relevant import statement to the bundle plugin section under <Import-Package> as shown below. This example imports the slf4j logging API package, with a specific version range. Likewise, you can import packages for the other logging APIs mentioned above.
 <Import-Package>
     org.slf4j.*;version="[1.7.1, 2.0.0)"
 </Import-Package> 
@@ -49,6 +52,6 @@ Given below is the basic log4j-based logging configuration used in kernel. This 
     </Loggers>
 </Configuration>
 For example, to enable debug logs on the org.wso2.carbon.kernel.runtime package, you can add the following entry to the log4j2.xml file.
-<Logger name="org.wso2.carbon.kernel.runtime" level="debug"/>
+    <Logger name="org.wso2.carbon.kernel.runtime" level="debug"/>
 The logs are published to both the console and the carbon.log file (located in the <CARBON_HOME>/logs directory). The RollingFile appender is used as the file logger, which is configured to use the default TimeBasedTriggeringPolicy policy as the rolling policy. This will rollout the carbon.log file at the start of each day with the file pattern : carbon-%d{MM-dd-yyyy}.log
 Most of the configuration related log4j2 are available at the official documentation: https://logging.apache.org/log4j/2.x/manual/configuration.html
