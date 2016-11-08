@@ -49,13 +49,12 @@ As explained above, changing the log level of a handler will cause the logs of a
 
 * Consider a scenario where you need to skip the FINE logs from the org.wso2.carbon.launcher.CarbonServer class, but you need to log all the FINE logs from other classes. A sample configuration for this scenario is as follows:
 
-    .level= FINE
-
-    java.util.logging.FileHandler.level = INFO
-    …
-    java.util.logging.ConsoleHandler.level = FINE  <- - -  prints FINE logs to the Console
-    …
-    org.wso2.carbon.launcher.CarbonServer.level=INFO    <- - - prints only info logs of this class 
+        .level= FINE
+        java.util.logging.FileHandler.level = INFO
+        …
+        java.util.logging.ConsoleHandler.level = FINE  <- - -  prints FINE logs to the Console
+        …
+        org.wso2.carbon.launcher.CarbonServer.level=INFO    <- - - prints only info logs of this class 
 
 Given below is a sample configuration where only the severe logs of a class/package will be logged.
 
