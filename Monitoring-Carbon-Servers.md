@@ -58,13 +58,12 @@ As explained above, changing the log level of a handler will cause the logs of a
 
 * Given below is a sample configuration where only the severe logs of a class/package will be logged.
 
-    .level= INFO
-
-    java.util.logging.FileHandler.level = INFO
-    …
-    java.util.logging.ConsoleHandler.level = INFO 
-    …
-    com.xyz.foo.level = SEVERE    <- - - prints only SEVERE logs of this class
+        .level= INFO
+        java.util.logging.FileHandler.level = INFO
+        …
+        java.util.logging.ConsoleHandler.level = INFO 
+        …
+        com.xyz.foo.level = SEVERE    <- - - prints only SEVERE logs of this class
 
 ## Using Audit Logs
 
