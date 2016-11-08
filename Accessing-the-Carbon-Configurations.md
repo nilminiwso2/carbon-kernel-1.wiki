@@ -7,34 +7,34 @@ There are two ways to acquire the CarbonRuntime service reference: You can eithe
     @Component(
         name = "org.wso2.carbon.SampleDSComponent",
         immediate = true
-)
-class SampleDSComponent {
-
-    @Activate
-    protected void start(BundleContext bundleContext) {
-    }
-
-    /**
-     * Register the carbon runtime instance.
-     *
-     * @param carbonRuntime - runtime instance
-     */
-
-    @Reference(
-            name = "carbon.runtime.service",
-            service = CarbonRuntime.class,
-            cardinality = ReferenceCardinality.MANDATORY,
-            policy = ReferencePolicy.DYNAMIC,
-            unbind = "unRregisterCarbonRuntime"
     )
-    protected void registerCarbonRuntime(CarbonRuntime runtime) {
-        System.out.println(runtime.getConfiguration().getName());
-    }
+    class SampleDSComponent {
 
-    protected void unRegisterCarbonRuntime(CarbonRuntime runtime) {
-        System.out.println("unregistered");
+        @Activate
+        protected void start(BundleContext bundleContext) {
+        }
+
+        /**
+         * Register the carbon runtime instance.
+         *
+         * @param carbonRuntime - runtime instance
+         */
+
+        @Reference(
+                name = "carbon.runtime.service",
+                service = CarbonRuntime.class,
+                cardinality = ReferenceCardinality.MANDATORY,
+                policy = ReferencePolicy.DYNAMIC,
+                unbind = "unRregisterCarbonRuntime"
+        )
+        protected void registerCarbonRuntime(CarbonRuntime runtime) {
+            System.out.println(runtime.getConfiguration().getName());
+        }
+
+        protected void unRegisterCarbonRuntime(CarbonRuntime runtime) {
+            System.out.println("unregistered");
+        }
     }
-}
 
 * Shown below is a sample implementation for accessing the CarbonRuntime service via OSGi service registry lookup.
     
