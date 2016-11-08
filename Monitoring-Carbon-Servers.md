@@ -56,7 +56,7 @@ As explained above, changing the log level of a handler will cause the logs of a
         …
         org.wso2.carbon.launcher.CarbonServer.level=INFO    <- - - prints only info logs of this class 
 
-Given below is a sample configuration where only the severe logs of a class/package will be logged.
+* Given below is a sample configuration where only the severe logs of a class/package will be logged.
 
     .level= INFO
 
