@@ -44,27 +44,28 @@ Please find the sample logging.properties file below:
     java.util.logging.ConsoleHandler.formatter = java.util.logging.SimpleFormatter
 
 ### Changing the log levels of a single package/class
+
 As explained above, changing the log level of a handler will cause the logs of all java.util.logging to be logged to the configured destination (carbon.log file or the Console). If you need to change the log level of one specific class, you can update the logging configuration at class level as explained below:
-Consider a scenario where you need to skip the FINE logs from the org.wso2.carbon.launcher.CarbonServer class, but you need to log all the FINE logs from other classes. A sample configuration for this scenario is as follows:
 
-.level= FINE
+* Consider a scenario where you need to skip the FINE logs from the org.wso2.carbon.launcher.CarbonServer class, but you need to log all the FINE logs from other classes. A sample configuration for this scenario is as follows:
 
-java.util.logging.FileHandler.level = INFO
-…
-java.util.logging.ConsoleHandler.level = FINE  <- - -  prints FINE logs to the Console
-…
-org.wso2.carbon.launcher.CarbonServer.level=INFO    <- - - prints only info logs of this class 
+    .level= FINE
+
+    java.util.logging.FileHandler.level = INFO
+    …
+    java.util.logging.ConsoleHandler.level = FINE  <- - -  prints FINE logs to the Console
+    …
+    org.wso2.carbon.launcher.CarbonServer.level=INFO    <- - - prints only info logs of this class 
 
 Given below is a sample configuration where only the severe logs of a class/package will be logged.
 
+    .level= INFO
 
-.level= INFO
-
-java.util.logging.FileHandler.level = INFO
-…
-java.util.logging.ConsoleHandler.level = INFO 
-…
-com.xyz.foo.level = SEVERE    <- - - prints only SEVERE logs of this class
+    java.util.logging.FileHandler.level = INFO
+    …
+    java.util.logging.ConsoleHandler.level = INFO 
+    …
+    com.xyz.foo.level = SEVERE    <- - - prints only SEVERE logs of this class
 
 ## Using Audit Logs
 
