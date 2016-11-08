@@ -136,7 +136,7 @@ With the usage of Maven dependencies and the plugin given in the 'Usage' section
 
 Given below are the descriptions of annotations.
 
-**@Component**
+#### **@Component**
 
 This annotation identifies the annotated class as a service component.
 
@@ -148,7 +148,7 @@ This annotation identifies the annotated class as a service component.
 
 The component annotation can take multiple parameters as shown in the above example. These will be available for that component at run time. For example, if your component needs to register the component or service level properties, it can be done by using the “property” parameter and with one or many “key=value” pairs.
 
-**@Reference**
+#### **@Reference**
 
     @Reference(
                 name = "http.service",
