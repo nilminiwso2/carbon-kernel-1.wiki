@@ -124,12 +124,13 @@ Shown below is a sample service component class that uses the standard annotatio
     }
 
 With the usage of Maven dependencies and the plugin given in the 'Usage' section above, the component descriptor will be generated as shown below. Also, if a component class is an implementation class of a service that requires to be registered as a service, the @Component annotation will automatically populate the component descriptor with that information.
-<components xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0">
-     <scr:component immediate="true" name="org.wso2.carbon.transport.HttpServiceComponent" activate="start">
+
+    <components xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0">
+         <scr:component immediate="true" name="org.wso2.carbon.transport.HttpServiceComponent" activate="start">
           <implementation class="org.wso2.carbon.transport.internal.HttpServiceComponent"/>
           <reference name="http.service" interface="org.osgi.service.http.HttpService" cardinality="1..1" policy="static" bind="setHttpService" unbind="unsetHttpService"/>
-     </scr:component>
-</components>
+         </scr:component>
+    </components>
 
 ### Descriptions of annotations
 
