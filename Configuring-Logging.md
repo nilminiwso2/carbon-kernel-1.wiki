@@ -68,37 +68,37 @@ WSO2 Carbon 5.x.x Kernel uses logging framework with Pax Logging. You can find o
 1. Download the disrupter OSGi bundle from here and copy it to the <CARBON_HOME>/osgi/plugins directory.
 2. Open the launch.properties file from the <CARBON_HOME>/conf/osgi folder and add the disrupter JAR to the initial bundles list as shown below.
 
-    carbon.initial.osgi.bundles=\
-  file\:plugins/disruptor-3.2.0.jar@2\:true,
+        carbon.initial.osgi.bundles=\file\:plugins/disruptor-3.2.0.jar@2\:true,
+
 The Carbon Launcher component will initialize the bundles listed above when the server is started.
 
 3. Open the pax-logging.properties file from the <CARBON_HOME>/conf/etc folder and set the 
 org.ops4j.pax.logging.log4j2.async parameter to true as shown below.
-org.ops4j.pax.logging.log4j2.config.file=${carbon.home}/conf/log4j2.xml
-org.ops4j.pax.logging.log4j2.async=true
+
+    org.ops4j.pax.logging.log4j2.config.file=${carbon.home}/conf/log4j2.xml
+    org.ops4j.pax.logging.log4j2.async=true
 
 Open the log4j2.xml file from the <CARBON_HOME>/conf folder and the async loggers as shown below.
-<Configuration>
 
-    <Appenders>
-    	<RandomAccessFile name="RandomAccessFile" fileName="${sys:carbon.home}/logs/carbon.log" immediateFlush="false" append="false">
-       		<PatternLayout>
-          	<Pattern>[%d] %5p {%c} - %m%ex%n</Pattern>
-        		</PatternLayout>
-        </RandomAccessFile>
-        <Console name="CARBON_CONSOLE" target="SYSTEM_OUT">
-            <PatternLayout pattern="[%d] %5p {%c} - %m%ex%n"/>
-        </Console>
-    </Appenders>
+    <Configuration>
+        <Appenders>
+    	    <RandomAccessFile name="RandomAccessFile" fileName="${sys:carbon.home}/logs/carbon.log" immediateFlush="false" append="false">
+       		    <PatternLayout>
+          	    <Pattern>[%d] %5p {%c} - %m%ex%n</Pattern>
+        		    </PatternLayout>
+            </RandomAccessFile>
+            <Console name="CARBON_CONSOLE" target="SYSTEM_OUT">
+                <PatternLayout pattern="[%d] %5p {%c} - %m%ex%n"/>
+            </Console>
+        </Appenders>
 
-    <Loggers>
-		<AsyncLogger name="com.foo.Bar" level="trace" includeLocation="true">
-      		<AppenderRef ref="RandomAccessFile"/>
-    	</AsyncLogger>
-        <Root level="debug">
-     		<AppenderRef ref="RandomAccessFile"/>
-            <AppenderRef ref="CARBON_CONSOLE"/>
-        </Root>
-    </Loggers>
-
-</Configuration>
+        <Loggers>
+		    <AsyncLogger name="com.foo.Bar" level="trace" includeLocation="true">
+      		    <AppenderRef ref="RandomAccessFile"/>
+    	    </AsyncLogger>
+            <Root level="debug">
+     		    <AppenderRef ref="RandomAccessFile"/>
+                <AppenderRef ref="CARBON_CONSOLE"/>
+            </Root>
+        </Loggers>
+    </Configuration>
