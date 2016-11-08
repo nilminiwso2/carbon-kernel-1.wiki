@@ -76,7 +76,7 @@ org.ops4j.pax.logging.log4j2.async parameter to true as shown below.
         org.ops4j.pax.logging.log4j2.config.file=${carbon.home}/conf/log4j2.xml
         org.ops4j.pax.logging.log4j2.async=true
 
-Open the log4j2.xml file from the <CARBON_HOME>/conf folder and the async loggers as shown below.
+4. Open the log4j2.xml file from the <CARBON_HOME>/conf folder and the async loggers as shown below.
 
         <Configuration>
             <Appenders>
