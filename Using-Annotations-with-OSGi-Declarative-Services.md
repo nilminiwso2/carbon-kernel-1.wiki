@@ -137,12 +137,14 @@ With the usage of Maven dependencies and the plugin given in the 'Usage' section
 Given below are the descriptions of annotations.
 
 **@Component**
+
 This annotation identifies the annotated class as a service component.
+
     @Component(
-        name = "ClusteringAgentServiceComponent",
-        immediate = true,
-        property = "Agent=hazelcast"
-    )
+            name = "ClusteringAgentServiceComponent",
+            immediate = true,
+            property = "Agent=hazelcast"
+        )
 
 The component annotation can take multiple parameters as shown in the above example. These will be available for that component at run time. For example, if your component needs to register the component or service level properties, it can be done by using the “property” parameter and with one or many “key=value” pairs.
 
