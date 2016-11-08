@@ -29,27 +29,29 @@ The main dependencies and plugins that you will be needing are as follows:
     </plugin>
 
 Alternatively, by using the maven-bundle-plugin, you can use the “_dsannotations” instruction to process the annotated, declarative service components and to generate the component descriptors. An example of using maven-bundle-plugin for this purpose is given below.
-<plugin>
-     <groupId>org.apache.felix</groupId>
-     <artifactId>maven-bundle-plugin</artifactId>
-     <version>2.4.0</version>
-     <extensions>true</extensions>
-     <configuration>
-          <instructions>
-               <Bundle-Vendor>WSO2 Inc</Bundle-Vendor>
-               <Bundle-SymbolicName>${project.artifactId}</Bundle-SymbolicName>
-               <Export-Package>
-                    org.wso2.carbon.deployment.*;version="5.0.0"
-               </Export-Package>
-               <Import-Package>
-                    org.slf4j.*;version="${slf4j.logging.import.version.range}",
-                    org.wso2.carbon.kernel.*;version="${carbon.kernel.package.import.version.range}",
-                    org.osgi.framework.*;version="${osgi.framework.import.version.range}"
-               </Import-Package>
-               <_dsannotations>*</_dsannotations>
-          </instructions>
-     </configuration>
-</plugin>
+
+    <plugin>
+         <groupId>org.apache.felix</groupId>
+         <artifactId>maven-bundle-plugin</artifactId>
+         <version>2.4.0</version>
+         <extensions>true</extensions>
+         <configuration>
+              <instructions>
+                   <Bundle-Vendor>WSO2 Inc</Bundle-Vendor>
+                   <Bundle-SymbolicName>${project.artifactId}</Bundle-SymbolicName>
+                   <Export-Package>
+                        org.wso2.carbon.deployment.*;version="5.0.0"
+                   </Export-Package>
+                   <Import-Package>
+                        org.slf4j.*;version="${slf4j.logging.import.version.range}",
+                        org.wso2.carbon.kernel.*;version="${carbon.kernel.package.import.version.range}",
+                        org.osgi.framework.*;version="${osgi.framework.import.version.range}"
+                   </Import-Package>
+                   <_dsannotations>*</_dsannotations>
+              </instructions>
+         </configuration>
+    </plugin>
+
 The available annotation classes are explained below (based on the OSGi compendium specification).
 Activate: Identifies the annotated method as the activate method of a Service component.
 Component: Identifies the annotated class as a Service component.
