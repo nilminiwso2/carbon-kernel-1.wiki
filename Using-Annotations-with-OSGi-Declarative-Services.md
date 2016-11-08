@@ -4,29 +4,30 @@ The following content will focus on the standard annotations and explains how th
 
 ### Required dependencies
 The main dependencies and plugins that you will be needing are as follows:
-<dependency>
-     <groupId>org.eclipse.osgi</groupId>
-     <artifactId>org.eclipse.osgi.services</artifactId>
-</dependency>
+    <dependency>
+         <groupId>org.eclipse.osgi</groupId>
+         <artifactId>org.eclipse.osgi.services</artifactId>
+    </dependency>
 
-<dependency>
-     <groupId>org.apache.felix</groupId>
-     <artifactId>org.apache.felix.scr.ds-annotations</artifactId>
-</dependency>
+    <dependency>
+         <groupId>org.apache.felix</groupId>
+         <artifactId>org.apache.felix.scr.ds-annotations</artifactId>
+    </dependency>
 
-<plugin>
-     <groupId>org.apache.felix</groupId>
-     <artifactId>maven-scr-plugin</artifactId>
-     <version>1.16.0</version>
-     <executions>
-          <execution>
-               <id>generate-scr-scrdescriptor</id>
-               <goals>
-                    <goal>scr</goal>
-               </goals>
-          </execution>
-     </executions>
-</plugin>
+    <plugin>
+         <groupId>org.apache.felix</groupId>
+         <artifactId>maven-scr-plugin</artifactId>
+         <version>1.16.0</version>
+         <executions>
+              <execution>
+                   <id>generate-scr-scrdescriptor</id>
+                   <goals>
+                        <goal>scr</goal>
+                   </goals>
+              </execution>
+         </executions>
+    </plugin>
+
 Alternatively, by using the maven-bundle-plugin, you can use the “_dsannotations” instruction to process the annotated, declarative service components and to generate the component descriptors. An example of using maven-bundle-plugin for this purpose is given below.
 <plugin>
      <groupId>org.apache.felix</groupId>
