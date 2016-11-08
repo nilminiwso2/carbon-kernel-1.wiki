@@ -35,7 +35,6 @@ There are two ways to acquire the CarbonRuntime service reference: You can eithe
             System.out.println("unregistered");
         }
         }
-     }
 
 * Shown below is a sample implementation for accessing the CarbonRuntime service via OSGi service registry lookup.
     
