@@ -67,7 +67,6 @@ WSO2 Carbon 5.x.x Kernel uses logging framework with Pax Logging. You can find o
 
 1. Download the disrupter OSGi bundle from here and copy it to the <CARBON_HOME>/osgi/plugins directory.
 2. Open the launch.properties file from the <CARBON_HOME>/conf/osgi folder and add the disrupter JAR to the initial bundles list as shown below.
-
         carbon.initial.osgi.bundles=\file\:plugins/disruptor-3.2.0.jar@2\:true,
 
 The Carbon Launcher component will initialize the bundles listed above when the server is started.
