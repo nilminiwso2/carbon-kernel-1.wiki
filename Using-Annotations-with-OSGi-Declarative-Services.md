@@ -53,76 +53,76 @@ Alternatively, by using the maven-bundle-plugin, you can use the “_dsannotatio
     </plugin>
 
 The available annotation classes are explained below (based on the OSGi compendium specification).
-Activate: Identifies the annotated method as the activate method of a Service component.
-Component: Identifies the annotated class as a Service component.
-ConfigurationPolicy: Configuration policy for the component annotation.
-Deactivate: Identifies the annotated method as the deactivate method of a Service component.
-Modified: Identifies the annotated method as the modified method of a Service component.
-Reference: Identifies the annotated method as a bind method of a Service component.
-ReferenceCardinality: Cardinality for the reference annotation.
-ReferencePolicy: Policy for the reference annotation.
-ReferencePolicyOption: Policy option for the reference annotation.
+* Activate: Identifies the annotated method as the activate method of a Service component.
+* Component: Identifies the annotated class as a Service component.
+* ConfigurationPolicy: Configuration policy for the component annotation.
+* Deactivate: Identifies the annotated method as the deactivate method of a Service component.
+* Modified: Identifies the annotated method as the modified method of a Service component.
+* Reference: Identifies the annotated method as a bind method of a Service component.
+* ReferenceCardinality: Cardinality for the reference annotation.
+* ReferencePolicy: Policy for the reference annotation.
+* ReferencePolicyOption: Policy option for the reference annotation.
 
 ### Sample service component using annotations
 
 Shown below is a sample service component class that uses the standard annotations.
-import org.osgi.service.component.annotations.Activate;
-import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
-import org.osgi.service.component.annotations.ReferenceCardinality;
-import org.osgi.service.component.annotations.ReferencePolicy;
-import org.osgi.service.http.HttpService;
-import org.osgi.service.http.NamespaceException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.wso2.carbon.transport.servlet.SampleServlet;
 
-import javax.servlet.ServletException;
+    import org.osgi.service.component.annotations.Activate;
+    import org.osgi.service.component.annotations.Component;
+    import org.osgi.service.component.annotations.Reference;
+    import org.osgi.service.component.annotations.ReferenceCardinality;
+    import org.osgi.service.component.annotations.ReferencePolicy;
+    import org.osgi.service.http.HttpService;
+    import org.osgi.service.http.NamespaceException;
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
+    import org.wso2.carbon.transport.servlet.SampleServlet;
 
-/**
- * This service  component is responsible for retrieving the HttpService
- * OSGi service and register servlets
- */
+    import javax.servlet.ServletException;
 
-@Component(
-        name = "org.wso2.carbon.transport.HttpServiceComponent",
-        immediate = true
-)
-public class HttpServiceComponent {
+    /**
+     * This service  component is responsible for retrieving the HttpService
+     * OSGi service and register servlets
+     */
 
-    private static final Logger logger = LoggerFactory.getLogger(HttpServiceComponent.class);
+    @Component(
+            name = "org.wso2.carbon.transport.HttpServiceComponent",
+            immediate = true
+    )
+     public class HttpServiceComponent {
 
-    private HttpService httpService;
+        private static final Logger logger = LoggerFactory.getLogger(HttpServiceComponent.class);
 
-    @Activate
-    protected void start() {
-        SampleServlet servlet = new SampleServlet();
-        String context = "/sample";
-        try {
-            logger.info("Registeringmple servlet : {}", context);
-            httpService.registerServlet(context, servlet, null,
-                                        httpService.createDefaultHttpContext());
-        } catch (ServletException | NamespaceException e) {
-            logger.error("Errore registering servlet", e);
+        private HttpService httpService;
+
+        @Activate
+        protected void start() {
+            SampleServlet servlet = new SampleServlet();
+            String context = "/sample";
+            try {
+                logger.info("Registeringmple servlet : {}", context);
+                httpService.registerServlet(context, servlet, null,httpService.createDefaultHttpContext());
+            } catch (ServletException | NamespaceException e) {
+                logger.error("Errore registering servlet", e);
+            }
+        }
+
+        @Reference(
+                name = "http.service",
+                service = HttpService.class,
+                cardinality = ReferenceCardinality.MANDATORY,
+                policy = ReferencePolicy.STATIC,
+                unbind = "unsetHttpService"
+        )
+        protected void setHttpService(HttpService httpService) {
+            this.httpService = httpService;
+        }
+
+        protected void unsetHttpService(HttpService httpService) {
+            this.httpService = null;
         }
     }
 
-
-    @Reference(
-            name = "http.service",
-            service = HttpService.class,
-            cardinality = ReferenceCardinality.MANDATORY,
-            policy = ReferencePolicy.STATIC,
-            unbind = "unsetHttpService"
-    )
-    protected void setHttpService(HttpService httpService) {
-        this.httpService = httpService;
-    }
-
-    protected void unsetHttpService(HttpService httpService) {
-        this.httpService = null;
-    }
-}
 With the usage of Maven dependencies and the plugin given in the 'Usage' section above, the component descriptor will be generated as shown below. Also, if a component class is an implementation class of a service that requires to be registered as a service, the @Component annotation will automatically populate the component descriptor with that information.
 <components xmlns:scr="http://www.osgi.org/xmlns/scr/v1.1.0">
      <scr:component immediate="true" name="org.wso2.carbon.transport.HttpServiceComponent" activate="start">
