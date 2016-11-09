@@ -78,16 +78,10 @@ See the following topics for details:
 
 The following steps will guide you on how to add new audit logs when developing a Carbon component:
 
-1. Add the required audit logs for your component by using the org.wso2.carbon.kernel.Constants.AUDIT_LOG logger that is available in Carbon Kernel by default. 
-
-Note that there is a separate log4j daily rolling appender named AUDIT_LOG for adding audit logs to the <CARBON_HOME>/logs/audit.log file. The org.wso2.carbon.kernel.Constants.AUDIT_LOG logger is an instance of this logger.
-
-Shown below is an example of an audit log that can be added to a Carbon component. 
+1. Add the required audit logs for your component by using the org.wso2.carbon.kernel.Constants.AUDIT_LOG logger that is available in Carbon Kernel by default. Note that there is a separate log4j daily rolling appender named AUDIT_LOG for adding audit logs to the <CARBON_HOME>/logs/audit.log file. The org.wso2.carbon.kernel.Constants.AUDIT_LOG logger is an instance of this logger. Shown below is an example of an audit log that can be added to a Carbon component. 
 
     final Logger audit = org.wso2.carbon.kernel.Constants.AUDIT_LOG;
     audit.info("Attempting to test the audit logs.");
-
-For a test case on this log appender, see LoggingConfigurationOSGiTest.java.
 
 2. If it is necessary to capture the contextual information (such as the logged in user details, remote IP address of client etc.) from a logging instance in your audit logs, you can specify the required contextual information for your component using SLF4J MDC.
 
