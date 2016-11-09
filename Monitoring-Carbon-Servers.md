@@ -109,16 +109,18 @@ See the following topics for instructions:
 
 The CarbonJMXComponent implementation in Carbon 5.1.0 Kernel uses the existing JMX platform MBean server in Carbon and exposes the registered MBeans to remote users via the JMXConnectorServer implementation. In this process, user authentication is performed by the CarbonJMXAuthenticator implementation. A user can modify the service configuration in the jmx.yaml file, located in the <CARBON_HOME>/conf directory. The connection URL that exposes the MBeans is as follows: service:jmx:rmi://localhost:9700/jndi/rmi://localhost:9800/jmxrmi.
 
-### Registering MBeans in Carbon
+#### Registering MBeans in Carbon
 Once you register the MBeans for your Carbon component, they will be exposed for monitoring as explained above. The code given below illustrates how you can register an MBean in a Carbon component. In the following example, we have registered “TestMBean” in the PlatformMBeanServer.
-MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
-ObjectName mbeanName = new ObjectName("org.wso2.carbon.jmx.sample:type=Test");
-mBeanServer.registerMBean(new Test(), mbeanName);
 
-### Monitoring MBeans in Carbon using a JMS client
+    MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
+    ObjectName mbeanName = new ObjectName("org.wso2.carbon.jmx.sample:type=Test");
+    mBeanServer.registerMBean(new Test(), mbeanName);
+
+#### Monitoring MBeans in Carbon using a JMS client
 
 Monitoring MBeans is easy with jconsole. Follow the steps given below.
 Go to the New Connection window. 
-Select Remote Process and provide the connection URL with proper hostname and ports.
-Type in a valid username and a password (Username: ”username”, Password: “password”). 
-Finally, click Connect.
+
+1. Select Remote Process and provide the connection URL with proper hostname and ports.
+2. Type in a valid username and a password (Username: ”username”, Password: “password”). 
+3. Finally, click Connect.
