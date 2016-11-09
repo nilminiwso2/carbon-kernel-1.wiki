@@ -82,7 +82,6 @@ The following steps will guide you on how to add new audit logs when developing 
 
     final Logger audit = org.wso2.carbon.kernel.Constants.AUDIT_LOG;
     audit.info("Attempting to test the audit logs.");
-
 For a test case on this log appender, see LoggingConfigurationOSGiTest.java.
 
 2. If it is necessary to capture the contextual information (such as the logged in user details, remote IP address of client etc.) from a logging instance in your audit logs, you can specify the required contextual information for your component using SLF4J MDC.
