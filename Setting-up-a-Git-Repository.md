@@ -124,3 +124,9 @@ Follow the instructions given below to restructure the pom files. The following 
             <username>username</username>
             <password>password</password>
          </server>
+
+ After adding the above, you have to update the parent pom properties section of your project with the following property: “project.scm.id”:
+
+         <properties>
+             <project.scm.id>scm-server</project.scm.id>
+         </properties>
