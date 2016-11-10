@@ -158,7 +158,30 @@ If a Git repository is already set up as explained in setting up a git repositor
 
  The build artifacts will have this username in its MANIFEST file. Give appropriate values for the release, development, and tag versions as shown below when prompted for the release preparation command. Use the git tag versioning strategy “v1.x” when the tag version prompted : http://git-scm.com/book/en/v2/Git-Basics-Tagging.
 
-       [INFO] Checking dependencies and plugins for snapshots …
+      [INFO] Checking dependencies and plugins for snapshots …
       What is the release version for "WSO2 Carbon Kernel"? (org.wso2.carbon:carbon-kernel) 5.0.0: : 5.0.0
       What is SCM release tag or label for "WSO2 Carbon Kernel"? (org.wso2.carbon:carbon-kernel) carbon-5.0.0: : v5.0.0
       What is the new development version for "WSO2 Carbon Kernel"? (org.wso2.carbon:carbon-kernel) 5.0.1-SNAPSHOT: : 5.1.0-  SNAPSHOT
+
+ Note the SCM release tag label. The release tag name should only have the version prefixed by the letter 'v'.
+
+4. Once you have completed the above steps, it is recommended to perform some checks as shown below.
+
+    a. Copy all the generated jars and zips to one place and extract them all.
+
+          mkdir /tmp/artifacts1/
+          cp `find . -iname *jar` /tmp/artifacts1/
+          cp `find . -iname *zip` /tmp/artifacts1/
+          cd /tmp/artifacts1/; for x in `ls`; do echo $x; unzip $x -d $x.unzip; done
+
+    2. Do a grep. Ideally, this should not return anything.
+grep -ri "\${" . --include=MANIFEST.MF --include=feature.xml
+ grep -ri “version=\"0\.0\.0\.” . --include=feature.xml
+ grep -ri "Build-Jdk" . --include=MANIFEST.MF --include=feature.xml ##Should be 8
+3. Open the root pom from the release tag and make sure there are no snapshot dependencies or properties.
+4. Sources should be built using JDK 8.
+5. Optional - Use the builder machine to perform the release. Please request for credentials.
+6. If the above looks fine, then you can proceed to release:perform as instructed in the next step. After doing release:perform, go to target/checkout/ folder at the repo root folder.
+7. Repeat step 1. This time, copy it to a different folder.
+8. Do a grep : grep -ri "SNAPSHOT" . --include=MANIFEST.MF --include=feature.xml
+This too shouldn't return anything. 
