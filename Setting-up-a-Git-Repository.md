@@ -114,3 +114,13 @@ Follow the instructions given below to restructure the pom files. The following 
             <username>username</username>
             <password>password</password>
           </server>
+
+Note: For the above step, you can request WSO2 Infra to create a user for the project in nexus.
+
+8. Add another server config element that stores the SCM related credentials. This is an optional step, but will be useful to hide your SCM credentials when using the mvn-release-plugin.
+
+         <server>
+            <id>scm-server</id>
+            <username>username</username>
+            <password>password</password>
+         </server>
