@@ -216,7 +216,7 @@ This will revert all the commits made during the preparation process.
          Please download, test and vote. Please refer the release verification guide for detailed information on verifying this release.
 
          Source & binary distribution files:
-<URL to the source and binary files>
+         <URL to the source and binary files>
 
          Maven staging repo:
          <URL to the maven nexus staging repo>
