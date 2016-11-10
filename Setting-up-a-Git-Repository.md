@@ -49,25 +49,25 @@ Follow the instructions given below to restructure the pom files. The following 
 
 2. The following is the composite maven multi-module pom of carbon-kernel project. It directly calls those maven modules. You can keep  a similar directory structure to enhance human readability.
 
-    <modules>
-         <module>parent</module>
-         <module>archetypes</module>
-         <module>launcher</module>
-         <module>core</module>
-         <module>tests</module>
-         <module>features</module>
-         <module>tools</module>
-         <module>distribution</module>
-    </modules>
+            <modules>
+                 <module>parent</module>
+                 <module>archetypes</module>
+                 <module>launcher</module>
+                 <module>core</module>
+                 <module>tests</module>
+                 <module>features</module>
+                 <module>tools</module>
+                 <module>distribution</module>
+            </modules>
 
 3. Update the project parent pom with the correct SCM configuration as shown below.
 
-    <scm>
-       <url>https://github.com/wso2/carbon-kernel.git</url>
-       <developerConnection>scm:git:https://github.com/wso2/carbon-kernel.git</developerConnection>
-       <connection>scm:git:https://github.com/wso2/carbon-kernel.git</connection>
-       <tag>HEAD</tag>
-    </scm>
+            <scm>
+               <url>https://github.com/wso2/carbon-kernel.git</url>
+               <developerConnection>scm:git:https://github.com/wso2/carbon-kernel.git</developerConnection>
+               <connection>scm:git:https://github.com/wso2/carbon-kernel.git</connection>
+               <tag>HEAD</tag>
+            </scm>
 
  Then, remove all the scm configurations from the child poms.
 
@@ -77,28 +77,28 @@ Follow the instructions given below to restructure the pom files. The following 
 
 5. Add the plugins given below to the <build> section in the project parent pom. The versions of these will be inherited from the WSO2 Master parent pom.
 
-    <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-release-plugin</artifactId>
-        <configuration>
-            <preparationGoals>clean install</preparationGoals>
-            <autoVersionSubmodules>true</autoVersionSubmodules>
-        </configuration>
-    </plugin>
-    <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-deploy-plugin</artifactId>
-    </plugin>
-    <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-javadoc-plugin</artifactId>
-        <executions>
-            <execution>
-                <id>docs</id>
-                <phase>compile</phase>
-                <goals>
-                    <goal>javadoc</goal>
-                </goals>
-            </execution>
-        </executions>
-    </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-release-plugin</artifactId>
+                <configuration>
+                    <preparationGoals>clean install</preparationGoals>
+                    <autoVersionSubmodules>true</autoVersionSubmodules>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-deploy-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <executions>
+                    <execution>
+                    <id>docs</id>
+                    <phase>compile</phase>
+                    <goals>
+                        <goal>javadoc</goal>
+                    </goals>
+                </execution>
+            </executions>
+           </plugin>
