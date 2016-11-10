@@ -1,6 +1,6 @@
 You can monitor the Carbon server using the following options:
 
-* **[Monitoring Server Startup Logs](#Monitoring-Server-Startup-Logs)**
+* **[Monitoring Server Startup Logs](#monitoring-server-startup-logs)**
 
 ## Monitoring Server Startup Logs
 
