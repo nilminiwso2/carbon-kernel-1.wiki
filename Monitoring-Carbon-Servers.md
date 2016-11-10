@@ -12,12 +12,12 @@ WSO2 Carbon maintains a separate configuration file (logging.properties) to cont
 The global level of the configuration is set to INFO. 
 
 The default values for the handlers are set as shown in the below table.
-
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| col 3 is      | right-aligned | $1600 |
-| col 2 is      | centered      |   $12 |
-| zebra stripes | are neat      |    $1 |
+ 
+|                | java.util.logging.FileHandler | java.util.logging.ConsoleHandler  |
+| -------------- |:-----------------------------:| ---------------------------------:|
+| Default level  | INFO | INFO |
+| Default Formatter | java.util.logging.SimpleFormatter | java.util.logging.SimpleFormatter |
+| Logging destination | <CARBON-HOME>/log/carbon.log | Console |
 
           |java.util.logging.FileHandler |java.util.logging.ConsoleHandler
 ..........|:
