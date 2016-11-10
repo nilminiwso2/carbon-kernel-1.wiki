@@ -1,5 +1,7 @@
 You can monitor the Carbon server using the following options:
 
+* **[Monitoring Server Startup Logs](##Monitoring-Server-Startup-Logs)
+
 ## Monitoring Server Startup Logs
 
 The WSO2 Carbon Launcher is responsible for initializing and starting the Carbon server. During the server startup process, the launcher component uses the java-util-logging API to publish records to the product startup console or the carbon.log file (stored in the <CARBON_HOME>/logs directory). 
