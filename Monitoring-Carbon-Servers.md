@@ -10,8 +10,8 @@ The WSO2 Carbon Launcher is responsible for initializing and starting the Carbon
 
 WSO2 Carbon maintains a separate configuration file (logging.properties) to control the logging details of the java.util.logging framework. This file is stored in the <CARBON_HOME>/bin/bootstrap directory. There are two handlers defined in the default configuration:
 
-* java.util.logging.FileHandler: For configuring java.util.logging to append to carbon.log.
-* java.util.logging.ConsoleHandler: For configuring java.util.logging to append to carbon console.
+* `java.util.logging.FileHandler`: For configuring java.util.logging to append to carbon.log.
+* `java.util.logging.ConsoleHandler`: For configuring java.util.logging to append to carbon console.
 
 The global level of the configuration is set to INFO. 
 
