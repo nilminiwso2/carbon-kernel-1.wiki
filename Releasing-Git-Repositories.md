@@ -190,5 +190,8 @@ If a Git repository is already set up as explained in setting up a git repositor
 
     g. Repeat step 1. This time, copy it to a different folder.
 
-    h. Do a grep : grep -ri "SNAPSHOT" . --include=MANIFEST.MF --include=feature.xml
-This too shouldn't return anything. 
+    h. Do a grep : 
+    
+           grep -ri "SNAPSHOT" . --include=MANIFEST.MF --include=feature.xml
+
+       This too shouldn't return anything. 
