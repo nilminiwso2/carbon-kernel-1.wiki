@@ -109,8 +109,8 @@ Follow the instructions given below to restructure the pom files. The following 
 
 7. Add a server config element in the maven configuration (<MVN_HOME>/conf/settings.xml) for the nexus-releases server configuration given above. The nexus user credentials that will be used for remote artifact deployment are as follows:
 
-       <server>
-         <id>nexus-releases</id>
-         <username>username</username>
-         <password>password</password>
-       </server>
+          <server>
+            <id>nexus-releases</id>
+            <username>username</username>
+            <password>password</password>
+          </server>
