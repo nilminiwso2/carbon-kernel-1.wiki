@@ -26,3 +26,77 @@ Select the “Releases” repository in http://maven.wso2.org/nexus/content/repo
      ii. “Staging: Deployer (<staging-profile-name>)”
 
  The main reason for creating a separate staging profile and repository target is for nexus to uniquely identify artifacts belonging to a staging profile. It uses the "groupID" of the artifacts. Nexus uses pattern matching for this purpose as explained above.
+
+ Setting up the "Staging Profile" as explained in the above steps will be handled by the WSO2 Infra team, for every project in the WSO2 git repository.
+
+## Step 2: Restructuring the POM files
+
+Follow the instructions given below to restructure the pom files. The following uses carbon-kernel as a reference project. The top level pom file is the parent pom for your project and there is no real requirement to have a separate Maven module to host the parent POM file.
+
+1. Update the project parent pom with the WSO2 Master parent pom as shown below. The WSO2 Mater parent pom holds all the common things that are used in almost all the repositories, such as distributionManagement, pluginManagement, repositories, pluginRepositories, etc.
+
+    <parent>
+        <groupId>org.wso2</groupId>
+        <artifactId>wso2</artifactId>
+        <version>5</version>
+    </parent> 
+ 
+ Make sure that your parent-child pom hierarchy is followed in all the sub-modules. That is, a child sub-module cannot have a parent pom reference to an external pom. The parent pom references should be self-contained except in the above instance, where the project root pom’s parent reference is set to the WSO2 Master parent pom ("org.wso2:wso2:2").
+ 
+ Also wso2 carbon parent now is pre-configured with all the maven-bundle-plugin configurations as properties. Please refer this documentation on how to configure these properties for bundles that are coming from sub modules.
+
+2. The following is the composite maven multi-module pom of carbon-kernel project. It directly calls those maven modules. You can keep  a similar directory structure to enhance human readability.
+
+    <modules>
+         <module>parent</module>
+         <module>archetypes</module>
+         <module>launcher</module>
+         <module>core</module>
+         <module>tests</module>
+         <module>features</module>
+         <module>tools</module>
+         <module>distribution</module>
+    </modules>
+
+3. Update the project parent pom with the correct SCM configuration as shown below.
+
+    <scm>
+       <url>https://github.com/wso2/carbon-kernel.git</url>
+       <developerConnection>scm:git:https://github.com/wso2/carbon-kernel.git</developerConnection>
+       <connection>scm:git:https://github.com/wso2/carbon-kernel.git</connection>
+       <tag>HEAD</tag>
+    </scm>
+
+ Then, remove all the scm configurations from the child poms.
+
+4. You must have a <dependencyManagement> section on the project parent pom file, which defines all your project dependencies along with versions.
+
+ Note that you cannot have <dependencyManagement> sections on any other pom file other than the parent pom. When you add dependencies in the pom files of sub-modules, ensure that you don't specify the version, because it is already specified in the parent pom file under the <dependencyManagement> section.
+
+5. Add the plugins given below to the <build> section in the project parent pom. The versions of these will be inherited from the WSO2 Master parent pom.
+
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-release-plugin</artifactId>
+        <configuration>
+            <preparationGoals>clean install</preparationGoals>
+            <autoVersionSubmodules>true</autoVersionSubmodules>
+        </configuration>
+    </plugin>
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-deploy-plugin</artifactId>
+    </plugin>
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <executions>
+            <execution>
+                <id>docs</id>
+                <phase>compile</phase>
+                <goals>
+                    <goal>javadoc</goal>
+                </goals>
+            </execution>
+        </executions>
+    </plugin>
