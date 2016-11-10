@@ -37,11 +37,11 @@ Follow the instructions given below to restructure the pom files. The following 
 
 1. Update the project parent pom with the WSO2 Master parent pom as shown below. The WSO2 Mater parent pom holds all the common things that are used in almost all the repositories, such as distributionManagement, pluginManagement, repositories, pluginRepositories, etc.
 
-        <parent>
-            <groupId>org.wso2</groupId>
-            <artifactId>wso2</artifactId>
-            <version>5</version>
-        </parent> 
+            <parent>
+                <groupId>org.wso2</groupId>
+                <artifactId>wso2</artifactId>
+                <version>5</version>
+            </parent> 
  
  Make sure that your parent-child pom hierarchy is followed in all the sub-modules. That is, a child sub-module cannot have a parent pom reference to an external pom. The parent pom references should be self-contained except in the above instance, where the project root pom’s parent reference is set to the WSO2 Master parent pom ("org.wso2:wso2:2").
  
