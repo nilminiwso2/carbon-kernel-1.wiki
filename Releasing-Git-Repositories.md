@@ -195,3 +195,43 @@ If a Git repository is already set up as explained in setting up a git repositor
            grep -ri "SNAPSHOT" . --include=MANIFEST.MF --include=feature.xml
 
        This too shouldn't return anything. 
+
+5. Issue the release perform command: mvn release:perform 
+
+6. When the above process succeeds, the artifacts will be deployed to a staging repo. The newly created staging repo will not be closed automatically when the artifacts are uploaded. This can be done through the release-manager. That is, by logging into the nexus UI, the repo can be manually closed. When a staging repo is closed, it becomes available for public access. For example, see http://maven.wso2.org/nexus/content/repositories/orgwso2carbon-037/
+
+7. If there is a failure, the prepared release process can be rolled back using the following command: mvn release:rollback. 
+This will revert all the commits made during the preparation process. 
+
+ When we are starting over again, always use a clean maven repo.
+
+8. With the staging repo in effect, a release candidate VOTE should be called on dev@wso2.org using the template given below. This VOTE is essential for a product release. For other projects, this is optional.
+
+          Subject : [VOTE] Release <Project Name> <Project Version> <RC #>
+         <BEGIN>
+         This is the <RC #> release candidate of <Project Name> <Project Version> 
+         Eg : WSO2 Carbon Kernel 5.0.0 rc1
+         This release fixes the following issues:
+         <URL to the fixed jira list>
+         Please download, test and vote. Please refer the release verification guide for detailed information on verifying this release.
+
+         Source & binary distribution files:
+<URL to the source and binary files>
+
+         Maven staging repo:
+         <URL to the maven nexus staging repo>
+         Eg: http://maven.wso2.org/nexus/content/repositories/orgwso2carbon-1000/
+
+         The tag to be voted upon:
+         <URL to the release tag location>
+         Eg: https://github.com/wso2/carbon-kernel/tree/v5.0.0-RC2
+
+         KEYS file containing PGP keys we use to sign the release:
+         <URL to the Keys used with signing the artifacts>
+
+         Release verification guide:
+         <If any>
+
+         [ ] Broken - do not release (explain why)
+         [ ] Stable - go ahead and release
+         </BEGIN>
