@@ -13,17 +13,11 @@ The global level of the configuration is set to INFO.
 
 The default values for the handlers are set as shown in the below table.
  
-|                | java.util.logging.FileHandler | java.util.logging.ConsoleHandler  |
-| -------------- |:-----------------------------:| ---------------------------------:|
-| Default level  | INFO | INFO |
-| Default Formatter | java.util.logging.SimpleFormatter | java.util.logging.SimpleFormatter |
-| Logging destination | <CARBON-HOME>/log/carbon.log | Console |
-
-          |java.util.logging.FileHandler |java.util.logging.ConsoleHandler
-..........|:
-Default level---INFO---INFO
-Default Formatter---java.util.logging.SimpleFormatter---java.util.logging.SimpleFormatter
-Logging destination---<CARBON-HOME>/log/carbon.log---Console
+|                     | java.util.logging.FileHandler     | java.util.logging.ConsoleHandler  |
+| ------------------- |:---------------------------------:| ---------------------------------:|
+| Default level       | INFO                              | INFO                              |
+| Default Formatter   | java.util.logging.SimpleFormatter | java.util.logging.SimpleFormatter |
+| Logging destination | <CARBON-HOME>/log/carbon.log      | Console                           |
 
 See the following topics for instructions on changing the default configuration:
 
