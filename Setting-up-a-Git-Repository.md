@@ -8,9 +8,11 @@ The following guidelines refer to carbon4-kernel as the sample project being rel
 
 1. Create a “Repository Target” in http://maven.wso2.org/nexus/ that matches the groupID of the project and add a “Pattern Expression”. This pattern expression is used by nexus to automatically determine the staging profile. Shown below are the values used when creating a "Repository Target" for the carbon-kernel project in git.
 
- Name: org.wso2.carbon
- Repository Type: Maven2
- Pattern Expression: .*/org/wso2/carbon/.*
+ **Name:** org.wso2.carbon
+
+ **Repository Type:** Maven2
+
+ **Pattern Expression:** .*/org/wso2/carbon/.*
 
 2. Create a nexus “Staging Profile” for the project in http://maven.wso2.org/nexus/, if it is not already created. The name of the profile should match the project's groupID. For example, the name of the profile for the carbon4-kernel project should be org.wso2.carbon.
 
@@ -35,11 +37,11 @@ Follow the instructions given below to restructure the pom files. The following 
 
 1. Update the project parent pom with the WSO2 Master parent pom as shown below. The WSO2 Mater parent pom holds all the common things that are used in almost all the repositories, such as distributionManagement, pluginManagement, repositories, pluginRepositories, etc.
 
-    <parent>
-        <groupId>org.wso2</groupId>
-        <artifactId>wso2</artifactId>
-        <version>5</version>
-    </parent> 
+        <parent>
+            <groupId>org.wso2</groupId>
+            <artifactId>wso2</artifactId>
+            <version>5</version>
+        </parent> 
  
  Make sure that your parent-child pom hierarchy is followed in all the sub-modules. That is, a child sub-module cannot have a parent pom reference to an external pom. The parent pom references should be self-contained except in the above instance, where the project root pom’s parent reference is set to the WSO2 Master parent pom ("org.wso2:wso2:2").
  
