@@ -1,7 +1,8 @@
 You can monitor the Carbon server using the following options:
 
 * **[Monitoring Server Startup Logs](#monitoring-server-startup-logs)**
-* **[Changing the log levels of a default handler](#changing-the-log-levels-of-a-default-handler)**
+* **[Using Audit Logs](#using-audit-logs)**
+* **[Using MBeans for Monitoring](#using-mbeans-for-monitoring)**
 
 ## Monitoring Server Startup Logs
 
