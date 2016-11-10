@@ -130,3 +130,8 @@ Follow the instructions given below to restructure the pom files. The following 
          <properties>
              <project.scm.id>scm-server</project.scm.id>
          </properties>
+
+
+9. Make sure that the project does not have any SNAPSHOT dependencies and update those with released versions. If there are unreleased SNAPSHOT dependencies, we will have to release them separately. This will be checked by the release plugin during the release:prepare stage.
+
+10. Then, make sure that you have properly parameterized the versions of dependencies. That is,  the dependencies from the carbon-identity repository should have a version parameter called ‘carbon.identity.version’. It’s unacceptable to have a versions such as ‘carbon.platform.version’ or ‘wso2carbon.version’. You need version parameters according to the repo.
