@@ -174,14 +174,21 @@ If a Git repository is already set up as explained in setting up a git repositor
           cp `find . -iname *zip` /tmp/artifacts1/
           cd /tmp/artifacts1/; for x in `ls`; do echo $x; unzip $x -d $x.unzip; done
 
-    2. Do a grep. Ideally, this should not return anything.
-grep -ri "\${" . --include=MANIFEST.MF --include=feature.xml
- grep -ri “version=\"0\.0\.0\.” . --include=feature.xml
- grep -ri "Build-Jdk" . --include=MANIFEST.MF --include=feature.xml ##Should be 8
-3. Open the root pom from the release tag and make sure there are no snapshot dependencies or properties.
-4. Sources should be built using JDK 8.
-5. Optional - Use the builder machine to perform the release. Please request for credentials.
-6. If the above looks fine, then you can proceed to release:perform as instructed in the next step. After doing release:perform, go to target/checkout/ folder at the repo root folder.
-7. Repeat step 1. This time, copy it to a different folder.
-8. Do a grep : grep -ri "SNAPSHOT" . --include=MANIFEST.MF --include=feature.xml
+    b. Do a grep. Ideally, this should not return anything.
+
+          grep -ri "\${" . --include=MANIFEST.MF --include=feature.xml
+          grep -ri “version=\"0\.0\.0\.” . --include=feature.xml
+          grep -ri "Build-Jdk" . --include=MANIFEST.MF --include=feature.xml ##Should be 8
+
+    c. Open the root pom from the release tag and make sure there are no snapshot dependencies or properties.
+
+    d. Sources should be built using JDK 8.
+
+    e. Optional - Use the builder machine to perform the release. Please request for credentials.
+
+    f. If the above looks fine, then you can proceed to release:perform as instructed in the next step. After doing release:perform, go to target/checkout/ folder at the repo root folder.
+
+    g. Repeat step 1. This time, copy it to a different folder.
+
+    h. Do a grep : grep -ri "SNAPSHOT" . --include=MANIFEST.MF --include=feature.xml
 This too shouldn't return anything. 
