@@ -145,43 +145,43 @@ Follow the instructions given below to restructure the pom files. The following 
 
 If a Git repository is already set up as explained in setting up a git repository, the following steps can be followed to release the repository.
 
-1. Create a git release branch from the master. The branch name would be "release-<release-version>".
+1. Create a git release branch from the master. The branch name would be `release-<release-version>`.
 
          git checkout -b release-<release-version> master
 
 2. Maven release plug-in does not update some properties that we use, such as the osgi import and export versions. These properties also have the “SNAPSHOT” part in it. This has to be manually updated before performing the release preparation command.  
 
- Also make sure that the project does not have any SNAPSHOT dependencies and update those with released versions. If there are any unreleased SNAPSHOT dependencies, we will have to release them separately. This will anyway be checked by the release plugin during the release:prepare stage.
+ > Also make sure that the project does not have any SNAPSHOT dependencies and update those with released versions. If there are any unreleased SNAPSHOT dependencies, we will have to release them separately. This will anyway be checked by the release plugin during the release:prepare stage.
  
- To test the above, we can use the “dryRun” option with the maven release plugin.
+ To test the above, we can use the [“dryRun”](http://maven.apache.org/maven-release/maven-release-plugin/prepare-mojo.html#dryRun) option with the maven release plugin.
 
 3. Issue the following release preparation command: mvn release:clean release:prepare . 
 
  You can use the dedicated builder machine is used for the release purpose. Contact WSO2 Infra for credentials.
 
- The build artifacts will have this username in its MANIFEST file. Give appropriate values for the release, development, and tag versions as shown below when prompted for the release preparation command. Use the git tag versioning strategy “v1.x” when the tag version prompted : http://git-scm.com/book/en/v2/Git-Basics-Tagging.
+ The build artifacts will have this username in its `MANIFEST` file. Give appropriate values for the release, development, and tag versions as shown below when prompted for the release preparation command. Use the git tag versioning strategy “v1.x” when the tag version prompted : [http://git-scm.com/book/en/v2/Git-Basics-Tagging](https://git-scm.com/book/en/v2/Git-Basics-Tagging).
 
       [INFO] Checking dependencies and plugins for snapshots …
       What is the release version for "WSO2 Carbon Kernel"? (org.wso2.carbon:carbon-kernel) 5.0.0: : 5.0.0
       What is SCM release tag or label for "WSO2 Carbon Kernel"? (org.wso2.carbon:carbon-kernel) carbon-5.0.0: : v5.0.0
       What is the new development version for "WSO2 Carbon Kernel"? (org.wso2.carbon:carbon-kernel) 5.0.1-SNAPSHOT: : 5.1.0-  SNAPSHOT
 
- Note the SCM release tag label. The release tag name should only have the version prefixed by the letter 'v'.
+ > Note the SCM release tag label. The release tag name should only have the version prefixed by the letter 'v'.
 
 4. Once you have completed the above steps, it is recommended to perform some checks as shown below.
 
     a. Copy all the generated jars and zips to one place and extract them all.
 
-          mkdir /tmp/artifacts1/
+          ```mkdir /tmp/artifacts1/
           cp `find . -iname *jar` /tmp/artifacts1/
           cp `find . -iname *zip` /tmp/artifacts1/
-          cd /tmp/artifacts1/; for x in `ls`; do echo $x; unzip $x -d $x.unzip; done
+          cd /tmp/artifacts1/; for x in `ls`; do echo $x; unzip $x -d $x.unzip; done```
 
-    b. Do a grep. Ideally, this should not return anything.
+    b. Do a `grep`. Ideally, this should not return anything.
 
-          grep -ri "\${" . --include=MANIFEST.MF --include=feature.xml
+          ```grep -ri "\${" . --include=MANIFEST.MF --include=feature.xml
           grep -ri “version=\"0\.0\.0\.” . --include=feature.xml
-          grep -ri "Build-Jdk" . --include=MANIFEST.MF --include=feature.xml ##Should be 8
+          grep -ri "Build-Jdk" . --include=MANIFEST.MF --include=feature.xml ##Should be 8```
 
     c. Open the root pom from the release tag and make sure there are no snapshot dependencies or properties.
 
@@ -206,9 +206,9 @@ If a Git repository is already set up as explained in setting up a git repositor
 7. If there is a failure, the prepared release process can be rolled back using the following command: mvn release:rollback. 
 This will revert all the commits made during the preparation process. 
 
- When we are starting over again, always use a clean maven repo.
+ > When we are starting over again, always use a clean maven repo.
 
-8. With the staging repo in effect, a release candidate VOTE should be called on dev@wso2.org using the template given below. This VOTE is essential for a product release. For other projects, this is optional.
+8. With the staging repo in effect, a release candidate VOTE should be called on [dev@wso2.org](mailto:dev@wso2.org) using the template given below. This VOTE is essential for a product release. For other projects, this is optional.
 
           Subject : [VOTE] Release <Project Name> <Project Version> <RC #>
          <BEGIN>
@@ -223,11 +223,11 @@ This will revert all the commits made during the preparation process.
 
          Maven staging repo:
          <URL to the maven nexus staging repo>
-         Eg: http://maven.wso2.org/nexus/content/repositories/orgwso2carbon-1000/
+         Eg: [http://maven.wso2.org/nexus/content/repositories/orgwso2carbon-1000/](http://maven.wso2.org/nexus/content/repositories/orgwso2carbon-1000/)
 
          The tag to be voted upon:
          <URL to the release tag location>
-         Eg: https://github.com/wso2/carbon-kernel/tree/v5.0.0-RC2
+         Eg: [https://github.com/wso2/carbon-kernel/tree/v5.0.0-RC2](https://github.com/wso2/carbon-kernel/tree/v5.0.0-RC2)
 
          KEYS file containing PGP keys we use to sign the release:
          <URL to the Keys used with signing the artifacts>
@@ -239,10 +239,10 @@ This will revert all the commits made during the preparation process.
          [ ] Stable - go ahead and release
          </BEGIN>
 
-9. A release VOTE should be kept open for 72 hours. During this period, the developers should test the artifacts and then vote. When there are at least 3 binding +1 votes and no -1 votes, the vote is considered as a pass. Once the release vote is completed (the artifacts are tested and verified), the staging repo can be released, which will make the artifacts available in the public maven repo. Note that this should be done by the release manager. The released artifacts will be available in the WSO2 Releases maven repository at : http://maven.wso2.org/nexus/content/repositories/releases/
+9. A release VOTE should be kept open for 72 hours. During this period, the developers should test the artifacts and then vote. When there are at least 3 binding +1 votes and no -1 votes, the vote is considered as a pass. Once the release vote is completed (the artifacts are tested and verified), the staging repo can be released, which will make the artifacts available in the public maven repo. Note that this should be done by the release manager. The released artifacts will be available in the WSO2 Releases maven repository at : [http://maven.wso2.org/nexus/content/repositories/releases/](http://maven.wso2.org/nexus/content/repositories/releases/)
 
 10. If the vote failed, then the staging repository should be dropped and the changes for the release branch should be reverted. This process should be started again from #1 onwards, after fixing the issues mentioned during the vote.
 
- Always use clean maven repo when you start over.
+ > Always use clean maven repo when you start over.
 
 11. Finally, when you are done with the release, merge the release branch with the master. You can create a pull request for this from release-<release-version> to master.
