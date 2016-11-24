@@ -1,43 +1,46 @@
 # Setting up a Git Repository
 
-With the git based model, releases can be made easy using the maven-release-plugin and nexus staging repository. The following are the common guidelines for releasing from any git repository under a WSO2 user.
+With the git based model, releases can be made easy using the `maven-release-plugin` and nexus staging repository. The following are the common guidelines for releasing from any git repository under a WSO2 user:
 
-Note that WSO2 approval is required for setting up git repositories under a WSO2 user. Also, this is a one-time process, which does not have to be repeated.
+> Note that WSO2 approval is required for setting up git repositories under a WSO2 user. Also, this is a one-time process, which does not have to be repeated.
 
 ## Step 1: Creating the repository
 
 The following guidelines refer to carbon4-kernel as the sample project being released from git:
 
-1. Create a “Repository Target” in http://maven.wso2.org/nexus/ that matches the groupID of the project and add a “Pattern Expression”. This pattern expression is used by nexus to automatically determine the staging profile. Shown below are the values used when creating a "Repository Target" for the carbon-kernel project in git.
+1. Create a “Repository Target” in [http://maven.wso2.org/nexus/](https://maven.wso2.org/nexus/#welcome) that matches the groupID of the project and add a “Pattern Expression”. This pattern expression is used by nexus to automatically determine the staging profile. Shown below are the values used when creating a "Repository Target" for the carbon-kernel project in git.
 
- **Name:** org.wso2.carbon
+ * **Name:** `org.wso2.carbon`
 
- **Repository Type:** Maven2
+ * **Repository Type:** `Maven2`
 
- **Pattern Expression:** .*/org/wso2/carbon/.*
+ * **Pattern Expression:** `.*/org/wso2/carbon/.*`
 
-2. Create a nexus “Staging Profile” for the project in http://maven.wso2.org/nexus/, if it is not already created. The name of the profile should match the project's groupID. For example, the name of the profile for the carbon4-kernel project should be org.wso2.carbon.
+2. Create a nexus “Staging Profile” for the project in [http://maven.wso2.org/nexus/](https://maven.wso2.org/nexus/#welcome), if it is not already created. The name of the profile should match the project's `groupID`. For example, the name of the profile for the `carbon4-kernel` project should be `org.wso2.carbon`.
 
    a. Select the "Repository Target" that was created in step 1 above as the "Repository Target" for this profile.
-Select the “Releases” repository in http://maven.wso2.org/nexus/content/repositories/releases/ as the “Release Repository” for all staging profiles.
 
-   b. Add “WSO2 Staging” to Target Groups. Make sure that “org.wso2.carbon” staging profile is the last entry in that list. You will have to move up the newly created profiles.
+   b. Select the “Releases” repository in [http://maven.wso2.org/nexus/content/repositories/releases/](http://maven.wso2.org/nexus/content/repositories/releases/) as the “Release Repository” for all staging profiles.
 
-   c. Finally, give the “wso2-nexus-deployer” user permissions to stage the repository as follows: 
+   c. Add “WSO2 Staging” to Target Groups. Make sure that `org.wso2.carbon` staging profile is the last entry in that list. You will have to move up the newly created profiles.
+
+   d. Finally, give the `wso2-nexus-deployer` user permissions to stage the repository as follows: 
      
      i. “Staging: Repositories (<staging-profile-name>)”  
   
      ii. “Staging: Deployer (<staging-profile-name>)”
 
- The main reason for creating a separate staging profile and repository target is for nexus to uniquely identify artifacts belonging to a staging profile. It uses the "groupID" of the artifacts. Nexus uses pattern matching for this purpose as explained above.
+ The main reason for creating a separate staging profile and repository target is for nexus to uniquely identify artifacts belonging to a staging profile. It uses the `groupID` of the artifacts. Nexus uses pattern matching for this purpose as explained above.
 
- Setting up the "Staging Profile" as explained in the above steps will be handled by the WSO2 Infra team, for every project in the WSO2 git repository.
+ > Setting up the "Staging Profile" as explained in the above steps will be handled by the WSO2 Infra team, for every project in the WSO2 git repository.
 
 ## Step 2: Restructuring the POM files
 
-Follow the instructions given below to restructure the pom files. The following uses carbon-kernel as a reference project. The top level pom file is the parent pom for your project and there is no real requirement to have a separate Maven module to host the parent POM file.
+Follow the instructions given below to restructure the pom files. The following uses [`carbon-kernel`](https://github.com/wso2/carbon-kernel/) as a reference project. 
 
-1. Update the project parent pom with the WSO2 Master parent pom as shown below. The WSO2 Mater parent pom holds all the common things that are used in almost all the repositories, such as distributionManagement, pluginManagement, repositories, pluginRepositories, etc.
+> The top level pom file is the parent pom for your project and there is no real requirement to have a separate Maven module to host the parent POM file.
+
+1. Update the project parent pom with the [WSO2 Master parent pom](http://repo1.maven.org/maven2/org/wso2/wso2/2/wso2-2.pom) as shown below. The WSO2 Mater parent pom holds all the common things that are used in almost all the repositories, such as `distributionManagement`, `pluginManagement`, `repositories`, `pluginRepositories`, etc.
 
             <parent>
                 <groupId>org.wso2</groupId>
@@ -45,11 +48,11 @@ Follow the instructions given below to restructure the pom files. The following 
                 <version>5</version>
             </parent> 
  
- Make sure that your parent-child pom hierarchy is followed in all the sub-modules. That is, a child sub-module cannot have a parent pom reference to an external pom. The parent pom references should be self-contained except in the above instance, where the project root pom’s parent reference is set to the WSO2 Master parent pom ("org.wso2:wso2:2").
+ > Make sure that your parent-child pom hierarchy is followed in all the sub-modules. That is, a child sub-module cannot have a parent pom reference to an external pom. The parent pom references should be self-contained except in the above instance, where the project root pom’s parent reference is set to the WSO2 Master parent pom ("org.wso2:wso2:2").
  
- Also wso2 carbon parent now is pre-configured with all the maven-bundle-plugin configurations as properties. Please refer this documentation on how to configure these properties for bundles that are coming from sub modules.
+ > Also WSO2 carbon parent now is pre-configured with all the `maven-bundle-plugin` configurations as properties. Please refer this documentation on how to configure these properties for bundles that are coming from sub modules.
 
-2. The following is the composite maven multi-module pom of carbon-kernel project. It directly calls those maven modules. You can keep  a similar directory structure to enhance human readability.
+2. The following is the composite maven multi-module pom of `carbon-kernel` project. It directly calls those maven modules. You can keep  a similar directory structure to enhance human readability.
 
             <modules>
                  <module>parent</module>
@@ -73,11 +76,11 @@ Follow the instructions given below to restructure the pom files. The following 
 
  Then, remove all the scm configurations from the child poms.
 
-4. You must have a <dependencyManagement> section on the project parent pom file, which defines all your project dependencies along with versions.
+4. You must have a `<dependencyManagement>` section on the project parent pom file, which defines all your project dependencies along with versions.
 
- Note that you cannot have <dependencyManagement> sections on any other pom file other than the parent pom. When you add dependencies in the pom files of sub-modules, ensure that you don't specify the version, because it is already specified in the parent pom file under the <dependencyManagement> section.
+ > Note that you cannot have `<dependencyManagement>` sections on any other pom file other than the parent pom. When you add dependencies in the pom files of sub-modules, ensure that you don't specify the version, because it is already specified in the parent pom file under the `<dependencyManagement>` section.
 
-5. Add the plugins given below to the <build> section in the project parent pom. The versions of these will be inherited from the WSO2 Master parent pom.
+5. Add the plugins given below to the `<build>` section in the project parent pom. The versions of these will be inherited from the [WSO2 Master parent pom](http://repo1.maven.org/maven2/org/wso2/wso2/2/wso2-2.pom).
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -105,7 +108,7 @@ Follow the instructions given below to restructure the pom files. The following 
             </executions>
            </plugin>
 
- Note: You can add the autoVersionSubmodules configuration parameter to release the plugin configuration section, which will automatically version the sub modules. However, please note that this will cause issues with versioning if your project has an orbit sub-module. This is because, for orbit modules, we follow a different versioning convention.
+ > Note: You can add the autoVersionSubmodules configuration parameter to release the plugin configuration section, which will automatically version the sub modules. However, please note that this will cause issues with versioning if your project has an orbit sub-module. This is because, for orbit modules, we follow a different versioning convention.
 
 6. Remove <distributionManagement> from the project parent pom, if there are any. This step is mandatory as the repositories for the <distributionManagement> section is inherited from the WSO2 Master parent pom.
 
@@ -117,7 +120,7 @@ Follow the instructions given below to restructure the pom files. The following 
             <password>password</password>
           </server>
 
- Note: For the above step, you can request WSO2 Infra to create a user for the project in nexus.
+ > Note: For the above step, you can request WSO2 Infra to create a user for the project in nexus.
 
 8. Add another server config element that stores the SCM related credentials. This is an optional step, but will be useful to hide your SCM credentials when using the mvn-release-plugin.
 
