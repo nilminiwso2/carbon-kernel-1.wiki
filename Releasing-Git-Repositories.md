@@ -223,11 +223,11 @@ This will revert all the commits made during the preparation process.
 
          Maven staging repo:
          <URL to the maven nexus staging repo>
-         Eg: [http://maven.wso2.org/nexus/content/repositories/orgwso2carbon-1000/](http://maven.wso2.org/nexus/content/repositories/orgwso2carbon-1000/)
+         Eg: http://maven.wso2.org/nexus/content/repositories/orgwso2carbon-1000/
 
          The tag to be voted upon:
          <URL to the release tag location>
-         Eg: [https://github.com/wso2/carbon-kernel/tree/v5.0.0-RC2](https://github.com/wso2/carbon-kernel/tree/v5.0.0-RC2)
+         Eg: https://github.com/wso2/carbon-kernel/tree/v5.0.0-RC2
 
          KEYS file containing PGP keys we use to sign the release:
          <URL to the Keys used with signing the artifacts>
