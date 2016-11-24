@@ -172,16 +172,16 @@ If a Git repository is already set up as explained in setting up a git repositor
 
     a. Copy all the generated jars and zips to one place and extract them all.
 
-          ```mkdir /tmp/artifacts1/
+          mkdir /tmp/artifacts1/
           cp `find . -iname *jar` /tmp/artifacts1/
           cp `find . -iname *zip` /tmp/artifacts1/
-          cd /tmp/artifacts1/; for x in `ls`; do echo $x; unzip $x -d $x.unzip; done```
+          cd /tmp/artifacts1/; for x in `ls`; do echo $x; unzip $x -d $x.unzip; done
 
     b. Do a `grep`. Ideally, this should not return anything.
 
-          ```grep -ri "\${" . --include=MANIFEST.MF --include=feature.xml
+          grep -ri "\${" . --include=MANIFEST.MF --include=feature.xml
           grep -ri “version=\"0\.0\.0\.” . --include=feature.xml
-          grep -ri "Build-Jdk" . --include=MANIFEST.MF --include=feature.xml ##Should be 8```
+          grep -ri "Build-Jdk" . --include=MANIFEST.MF --include=feature.xml ##Should be 8
 
     c. Open the root pom from the release tag and make sure there are no snapshot dependencies or properties.
 
