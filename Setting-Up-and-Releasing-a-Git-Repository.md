@@ -1,5 +1,3 @@
-# Setting Up and Releasing a Git Repository
-
 The following are the steps for creating and releasing a Git repository:
 
 * **[Setting up a Git Repository](#setting-up-a-git-repository)**
