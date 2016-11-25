@@ -3,13 +3,13 @@ The following are the steps for creating and releasing a Git repository:
 * **[Setting up a Git Repository](#setting-up-a-git-repository)**
 * **[Releasing a Git Repository](#releasing-a-git-repository)**
 
-## Setting up a Git Repository
+### Setting up a Git Repository
 
 With the git based model, releases can be made easy using the `maven-release-plugin` and nexus staging repository. The following are the common guidelines for releasing from any git repository under a WSO2 user:
 
 > Note that WSO2 approval is required for setting up git repositories under a WSO2 user. Also, this is a one-time process, which does not have to be repeated.
 
-### Step 1: Creating the repository
+#### Step 1: Creating the repository
 
 The following guidelines refer to carbon4-kernel as the sample project being released from git:
 
@@ -147,7 +147,7 @@ Follow the instructions given below to restructure the pom files. The following 
 
 10. Then, make sure that you have properly parameterized the versions of dependencies. That is,  the dependencies from the carbon-identity repository should have a version parameter called ‘carbon.identity.version’. It’s unacceptable to have a version such as ‘carbon.platform.version’ or ‘wso2carbon.version’. You need version parameters according to the repo.
 
-## Releasing a Git Repository
+### Releasing a Git Repository
 
 If a Git repository is already set up as explained in setting up a git repository, the following steps can be followed to release the repository.
 
